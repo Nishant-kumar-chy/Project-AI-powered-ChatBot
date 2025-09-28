@@ -2,9 +2,11 @@ from openai import OpenAI
  
 # pip install openai 
 # if you saved the key under a different environment variable name, you can do something like:
-client = OpenAI(
-  api_key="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",
-)
+import os
+from openai import OpenAI
+
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
 
 completion = client.chat.completions.create(
   model="gpt-3.5-turbo",

@@ -2,10 +2,10 @@ import pyautogui
 import pyperclip
 import time
 from openai import OpenAI
+import os
+from openai import OpenAI
 
-client = OpenAI(
-  api_key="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",
-)
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 def is_last_message_from_sender(chat_log, sender_name="Rohan Das"):
     # Split the chat log into individual messages
